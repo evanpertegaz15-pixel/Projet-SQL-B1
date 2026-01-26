@@ -2,5 +2,6 @@
 <project version="4">
   <component name="DataSourcePerFileMappings">
     <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/7cd95d56-ae32-4867-91fd-721d4675cdec/console.sql" value="7cd95d56-ae32-4867-91fd-721d4675cdec" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/7cd95d56-ae32-4867-91fd-721d4675cdec/console_1.sql" value="7cd95d56-ae32-4867-91fd-721d4675cdec" />
   </component>
 </project>
