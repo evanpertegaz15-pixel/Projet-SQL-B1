@@ -1,0 +1,40 @@
+-- MOVIE
+
+
+-- DEPARTMENT
+
+
+-- GENDER
+
+
+-- GENRE
+
+
+-- KEYWORD
+
+
+-- LANGUAGE
+
+
+-- PRODUCTION_COMPANY
+
+
+-- PERSON
+
+
+-- MOVIE_CAST
+
+
+-- MOVIE_COMPANY
+
+
+-- MOVIE_CREW
+
+
+-- MOVIE_GENRE
+
+
+-- MOVIE_KEYWORD
+
+
+-- MOVIE_LANGUAGE
