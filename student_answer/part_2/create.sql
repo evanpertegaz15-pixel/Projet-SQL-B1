@@ -52,7 +52,20 @@ CREATE TABLE movie_crew (
     FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
     FOREIGN KEY (department_id) REFERENCES department(department_id),
     FOREIGN KEY (person_id) REFERENCES person(person_id),
-    PRIMARY KEY (movie_id, department_id, person_id)
+    PRIMARY KEY (movie_id, person_id, job)
+);
+
+CREATE TABLE movie_cast (
+    movie_cast_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    movie_id INTEGER NOT NULL,
+    gender_id INTEGER NOT NULL,
+    person_id INTEGER NOT NULL,
+    character_name TEXT NOT NULL,
+    cast_order INTEGER NOT NULL CHECK(cast_order >= 1),
+    FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
+    FOREIGN KEY (gender_id) REFERENCES gender(gender_id),
+    FOREIGN KEY (person_id) REFERENCES person(person_id),
+    UNIQUE (movie_id, person_id) --prevents a same person to be added twice
 );
 
 CREATE TABLE genre (
@@ -88,8 +101,13 @@ CREATE TABLE person (
     lastName TEXT,
     birthDate TEXT,
     popularity REAL CHECK(popularity >= 0),
-    gender_id INTEGER NOT NULL--,
-    --FOREIGN KEY (gender_id) REFERENCES gender(gender_id)
+    gender_id INTEGER NOT NULL,
+    FOREIGN KEY (gender_id) REFERENCES gender(gender_id)
+);
+
+CREATE TABLE gender (
+    gender_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
 );
 
 -- UNIQUE, CHECK, DEFAULT
