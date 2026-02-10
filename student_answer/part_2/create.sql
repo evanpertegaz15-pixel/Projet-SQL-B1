@@ -44,6 +44,17 @@ CREATE TABLE movie_company (
     PRIMARY KEY (movie_id, company_id)
 );
 
+CREATE TABLE movie_crew (
+    movie_id INTEGER NOT NULL,
+    department_id INTEGER NOT NULL,
+    person_id INTEGER NOT NULL,
+    job TEXT NOT NULL,
+    FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
+    FOREIGN KEY (department_id) REFERENCES department(department_id),
+    --FOREIGN KEY (person_id) REFERENCES person(person_id),
+    PRIMARY KEY (movie_id, department_id, person_id)
+);
+
 CREATE TABLE genre (
     genre_id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE
@@ -64,6 +75,11 @@ CREATE TABLE production_company (
     company_id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE,
     origin_country TEXT
+);
+
+CREATE TABLE department (
+    department_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    department_name TEXT NOT NULL UNIQUE
 );
 
 -- UNIQUE, CHECK, DEFAULT
