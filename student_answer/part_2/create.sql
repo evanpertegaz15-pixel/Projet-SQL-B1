@@ -28,6 +28,14 @@ CREATE TABLE movie_keyword (
     PRIMARY KEY (movie_id, keyword_id)
 );
 
+CREATE TABLE movie_language (
+    movie_id INTEGER NOT NULL,
+    language_id INTEGER NOT NULL,
+    FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
+    FOREIGN KEY (language_id) REFERENCES keyword(keyword_id),
+    PRIMARY KEY (movie_id, language_id)
+);
+
 CREATE TABLE genre (
     genre_id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE
@@ -35,6 +43,12 @@ CREATE TABLE genre (
 
 CREATE TABLE keyword (
     keyword_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE language (
+    language_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    code TEXT NOT NULL UNIQUE CHECK(LENGTH(code) = 2),
     name TEXT NOT NULL UNIQUE
 );
 
