@@ -12,7 +12,7 @@ CREATE TABLE movie (
     vote_count INTEGER NOT NULL DEFAULT 0 CHECK(vote_count >= 0)
 );
 
-CREATE TABLE movie_genre(
+CREATE TABLE movie_genre (
     movie_id INTEGER NOT NULL,
     genre_id INTEGER NOT NULL,
     FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
@@ -20,8 +20,21 @@ CREATE TABLE movie_genre(
     PRIMARY KEY (movie_id, genre_id)
 );
 
+CREATE TABLE movie_keyword (
+    movie_id INTEGER NOT NULL,
+    keyword_id INTEGER NOT NULL,
+    FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
+    FOREIGN KEY (keyword_id) REFERENCES keyword(keyword_id),
+    PRIMARY KEY (movie_id, keyword_id)
+);
+
 CREATE TABLE genre (
     genre_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE keyword (
+    keyword_id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE
 );
 
