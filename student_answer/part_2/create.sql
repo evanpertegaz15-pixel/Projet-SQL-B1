@@ -51,7 +51,7 @@ CREATE TABLE movie_crew (
     job TEXT NOT NULL,
     FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
     FOREIGN KEY (department_id) REFERENCES department(department_id),
-    --FOREIGN KEY (person_id) REFERENCES person(person_id),
+    FOREIGN KEY (person_id) REFERENCES person(person_id),
     PRIMARY KEY (movie_id, department_id, person_id)
 );
 
@@ -80,6 +80,16 @@ CREATE TABLE production_company (
 CREATE TABLE department (
     department_id INTEGER PRIMARY KEY AUTOINCREMENT,
     department_name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE person (
+    person_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    firstName TEXT NOT NULL CHECK(LENGTH(firstName) >= 1),
+    lastName TEXT,
+    birthDate TEXT,
+    popularity REAL CHECK(popularity >= 0),
+    gender_id INTEGER NOT NULL--,
+    --FOREIGN KEY (gender_id) REFERENCES gender(gender_id)
 );
 
 -- UNIQUE, CHECK, DEFAULT
