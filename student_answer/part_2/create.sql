@@ -1,0 +1,28 @@
+CREATE TABLE movie (
+    movie_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    adult NUMERIC NOT NULL DEFAULT 0 CHECK(adult IN (0, 1)),
+    budget INTEGER NOT NULL DEFAULT 0 CHECK(budget >= 0),
+    original_language TEXT NOT NULL,
+    original_title TEXT NOT NULL,
+    overview TEXT,
+    popularity REAL CHECK(popularity >= 0),
+    status TEXT,
+    title TEXT NOT NULL,
+    vote_average REAL CHECK(vote_average BETWEEN 0 AND 10),
+    vote_count INTEGER NOT NULL DEFAULT 0 CHECK(vote_count >= 0)
+);
+
+CREATE TABLE movie_genre(
+    movie_id INTEGER NOT NULL,
+    genre_id INTEGER NOT NULL,
+    FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
+    FOREIGN KEY (genre_id) REFERENCES genre(genre_id),
+    PRIMARY KEY (movie_id, genre_id)
+);
+
+CREATE TABLE genre (
+    genre_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
+);
+
+-- UNIQUE, CHECK, DEFAULT
